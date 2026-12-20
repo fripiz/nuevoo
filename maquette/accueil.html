@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>nuevoo — Les bonnes trouvailles du quotidien (maquette)</title>
+<link rel="icon" href="logo/icone-nuevoo.svg">
+<style>
+@font-face{font-family:"Cormorant";src:url(fonts/cormorant-garamond-latin-500-normal.woff2) format("woff2");font-weight:500}
+@font-face{font-family:"Cormorant";src:url(fonts/cormorant-garamond-latin-600-normal.woff2) format("woff2");font-weight:600}
+@font-face{font-family:"Cormorant";src:url(fonts/cormorant-garamond-latin-500-italic.woff2) format("woff2");font-weight:500;font-style:italic}
+@font-face{font-family:"Inter";src:url(fonts/inter-latin-400-normal.woff2) format("woff2");font-weight:400}
+@font-face{font-family:"Inter";src:url(fonts/inter-latin-500-normal.woff2) format("woff2");font-weight:500}
+@font-face{font-family:"Inter";src:url(fonts/inter-latin-600-normal.woff2) format("woff2");font-weight:600}
+
+:root{
+  --ivoire:#FAF7F2; --lin:#EFE6D8; --sable:#D9C7AE; --taupe:#8A7563;
+  --cafe:#3A2A1F; --expresso:#2B1F17; --dore:#B08D57; --dore-clair:#CDB083;
+  --serif:"Cormorant",Georgia,serif; --sans:"Inter",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--ivoire);color:var(--cafe);font-family:var(--sans);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1200px;margin:0 auto;padding:0 28px}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.08;letter-spacing:-.01em}
+.eyebrow{font-size:11px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--dore)}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 28px;border-radius:999px;font-weight:500;font-size:14px;letter-spacing:.02em;transition:.2s}
+.btn-dark{background:var(--cafe);color:var(--ivoire)} .btn-dark:hover{background:var(--expresso)}
+.btn-line{border:1px solid var(--cafe)} .btn-line:hover{background:var(--cafe);color:var(--ivoire)}
+.btn-gold{background:var(--dore);color:#fff} .btn-gold:hover{background:#9c7a47}
+
+/* Bandeau */
+.maquette{background:var(--dore);color:#fff;text-align:center;font-size:11px;letter-spacing:.12em;text-transform:uppercase;padding:6px}
+.annonce{background:var(--expresso);color:var(--lin);font-size:12px;letter-spacing:.06em;text-align:center;padding:10px}
+.annonce span{margin:0 14px;opacity:.9}
+
+/* En-tête */
+header{position:sticky;top:0;z-index:10;background:rgba(250,247,242,.92);backdrop-filter:blur(10px);border-bottom:1px solid rgba(58,42,31,.08)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:78px}
+.nav img{height:30px}
+.menu{display:flex;gap:34px;font-size:13.5px;font-weight:500}
+.menu a{position:relative;padding:6px 0}
+.menu a:after{content:"";position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--dore);transition:.25s}
+.menu a:hover:after{width:100%}
+.icons{display:flex;gap:20px;align-items:center}
+.icons svg{width:21px;height:21px;stroke:var(--cafe);fill:none;stroke-width:1.5}
+.cart{position:relative}
+.cart b{position:absolute;top:-6px;right:-9px;background:var(--dore);color:#fff;font-size:10px;width:17px;height:17px;border-radius:50%;display:grid;place-items:center}
+
+/* Hero */
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:60px;align-items:center;padding:70px 28px 80px}
+.hero h1{font-size:76px;margin:18px 0 22px}
+.hero h1 em{font-style:italic;color:var(--dore)}
+.hero p{font-size:17px;color:var(--taupe);max-width:440px;margin-bottom:34px}
+.hero .ctas{display:flex;gap:14px;flex-wrap:wrap}
+.visuel{position:relative;aspect-ratio:4/4.6;border-radius:220px 220px 28px 28px;background:linear-gradient(170deg,var(--lin),var(--sable));overflow:hidden;display:grid;place-items:center}
+.visuel:before{content:"";position:absolute;inset:auto -10% -18% -10%;height:45%;background:radial-gradient(ellipse at center,rgba(58,42,31,.14),transparent 65%)}
+.visuel svg{width:62%;position:relative}
+.pastille{position:absolute;left:24px;bottom:60px;background:var(--ivoire);border-radius:18px;padding:16px 20px;box-shadow:0 18px 40px rgba(43,31,23,.12);display:flex;gap:14px;align-items:center}
+.pastille .rond{width:44px;height:44px;border-radius:50%;background:var(--lin);display:grid;place-items:center;font-family:var(--serif);font-size:22px;color:var(--dore)}
+.pastille small{display:block;color:var(--taupe);font-size:12px}
+.pastille strong{font-weight:600;font-size:14px}
+.badge{position:absolute;top:56px;left:50%;transform:translateX(-50%);background:var(--cafe);color:var(--lin);font-size:11px;letter-spacing:.16em;text-transform:uppercase;padding:9px 14px;border-radius:999px}
+
+/* Réassurance */
+.reassu{border-top:1px solid rgba(58,42,31,.1);border-bottom:1px solid rgba(58,42,31,.1);display:grid;grid-template-columns:repeat(4,1fr)}
+.reassu div{display:flex;gap:14px;align-items:center;padding:26px 22px}
+.reassu div+div{border-left:1px solid rgba(58,42,31,.1)}
+.reassu svg{width:28px;height:28px;stroke:var(--dore);fill:none;stroke-width:1.4;flex-shrink:0}
+.reassu strong{display:block;font-size:13.5px;font-weight:600}
+.reassu span{font-size:12.5px;color:var(--taupe)}
+
+/* Sections */
+section{padding:96px 0}
+.titre{display:flex;justify-content:space-between;align-items:end;margin-bottom:44px;gap:20px}
+.titre h2{font-size:48px;margin-top:10px}
+.lien{font-size:13.5px;font-weight:500;border-bottom:1px solid var(--dore);padding-bottom:3px}
+
+.cats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.cat{position:relative;aspect-ratio:3/4;border-radius:22px;overflow:hidden;padding:24px;display:flex;flex-direction:column;justify-content:flex-end}
+.cat svg{position:absolute;top:22%;left:50%;transform:translateX(-50%);width:46%;transition:.4s}
+.cat:hover svg{transform:translateX(-50%) scale(1.06)}
+.cat h3{font-size:30px;position:relative}
+.cat span{font-size:12.5px;position:relative;opacity:.75}
+
+.prods{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.prod .img{position:relative;aspect-ratio:1;border-radius:20px;background:var(--lin);display:grid;place-items:center;margin-bottom:16px;overflow:hidden}
+.prod .img svg{width:52%;transition:.4s}
+.prod:hover .img svg{transform:scale(1.06)}
+.prod .tag{position:absolute;top:14px;left:14px;background:var(--ivoire);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;padding:6px 10px;border-radius:999px;font-weight:600}
+.prod .add{position:absolute;bottom:14px;right:14px;width:42px;height:42px;border-radius:50%;background:var(--cafe);color:var(--ivoire);display:grid;place-items:center;font-size:22px;opacity:0;transform:translateY(8px);transition:.25s}
+.prod:hover .add{opacity:1;transform:none}
+.prod h3{font-family:var(--sans);font-size:15px;font-weight:500;letter-spacing:0}
+.prod p{font-size:13px;color:var(--taupe)}
+.prix{margin-top:6px;font-weight:600}
+.prix s{color:var(--taupe);font-weight:400;margin-left:8px;font-size:13px}
+
+/* Produit vedette */
+.vedette{background:var(--expresso);color:var(--lin);border-radius:32px;display:grid;grid-template-columns:1fr 1fr;overflow:hidden}
+.vedette .txt{padding:72px 64px}
+.vedette h2{font-size:54px;color:var(--ivoire);margin:14px 0 18px}
+.vedette p{color:#cbbba5;max-width:420px;margin-bottom:26px}
+.vedette ul{list-style:none;margin-bottom:34px}
+.vedette li{padding:9px 0;border-bottom:1px solid rgba(239,230,216,.12);display:flex;gap:12px;font-size:14px}
+.vedette li:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--dore-clair);margin-top:8px;flex-shrink:0}
+.vedette .pic{background:radial-gradient(circle at 50% 45%,#4a3627,#2b1f17 70%);display:grid;place-items:center}
+.vedette .pic svg{width:58%}
+
+/* Promesse */
+.promesse{display:grid;grid-template-columns:repeat(3,1fr);gap:50px;text-align:center}
+.promesse .num{font-family:var(--serif);font-size:58px;color:var(--dore);line-height:1}
+.promesse h3{font-size:28px;margin:10px 0 10px}
+.promesse p{color:var(--taupe);font-size:14px;max-width:300px;margin:0 auto}
+
+/* Newsletter */
+.news{background:var(--lin);border-radius:32px;text-align:center;padding:80px 30px}
+.news h2{font-size:50px;margin:12px 0 14px}
+.news p{color:var(--taupe);margin-bottom:30px}
+.news form{display:flex;gap:10px;max-width:460px;margin:0 auto;background:var(--ivoire);padding:6px;border-radius:999px}
+.news input{flex:1;border:0;background:none;padding:0 20px;font:inherit;outline:none;color:var(--cafe)}
+
+footer{background:var(--expresso);color:#cbbba5;margin-top:96px;padding:70px 0 30px;font-size:13.5px}
+.foot{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px}
+.foot img{height:28px;margin-bottom:18px}
+.foot h4{color:var(--ivoire);font-family:var(--serif);font-size:20px;font-weight:500;margin-bottom:14px}
+.foot a{display:block;padding:4px 0} .foot a:hover{color:var(--dore-clair)}
+.bas{border-top:1px solid rgba(239,230,216,.12);margin-top:50px;padding-top:24px;display:flex;justify-content:space-between;font-size:12px;opacity:.7}
+
+@media(max-width:900px){
+  .menu{display:none}
+  .hero{grid-template-columns:1fr;padding:36px 20px 56px;gap:36px}
+  .wrap{padding:0 20px}
+  .annonce{font-size:0} .annonce span:first-child{font-size:12px} .annonce span:not(:first-child){display:none}
+  .reassu div{flex-direction:column;align-items:flex-start;gap:8px;padding:18px 14px}
+  .reassu div:nth-child(n+3){border-top:1px solid rgba(58,42,31,.1)}
+  .titre{flex-direction:column;align-items:flex-start}
+  .maquette{font-size:9.5px}
+  .nav img{height:24px}
+  .icons{gap:14px}
+  .hero h1{font-size:50px}
+  .pastille{left:14px;right:14px;bottom:20px}
+  .reassu{grid-template-columns:1fr 1fr} .reassu div:nth-child(3){border-left:0}
+  .cats,.prods{grid-template-columns:1fr 1fr}
+  .vedette{grid-template-columns:1fr} .vedette .txt{padding:44px 28px} .vedette h2{font-size:40px} .vedette .pic{min-height:320px}
+  .promesse{grid-template-columns:1fr;gap:40px}
+  .titre h2,.news h2{font-size:38px}
+  .foot{grid-template-columns:1fr 1fr}
+  section{padding:64px 0}
+}
+</style>
+</head>
+<body>
+
+<div class="maquette">Maquette — produits, prix et textes d'exemple, à remplacer</div>
+<div class="annonce"><span>Livraison suivie</span>·<span>Paiement sécurisé</span>·<span>14 jours pour changer d'avis</span></div>
+
+<header>
+  <div class="wrap nav">
+    <a href="#"><img src="logo/logo-nuevoo.svg" alt="nuevoo"></a>
+    <nav class="menu">
+      <a href="#">Nouveautés</a><a href="#">Maison</a><a href="#">Animaux</a><a href="#">Bien-être</a><a href="#">Cuisine</a>
+    </nav>
+    <div class="icons">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>
+      <span class="cart"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><b>2</b></span>
+    </div>
+  </div>
+</header>
+
+<main>
+<div class="wrap hero">
+  <div>
+    <p class="eyebrow">Nouvelle sélection</p>
+    <h1>Les bonnes trouvailles <em>du quotidien</em>.</h1>
+    <p>Des objets pratiques et bien pensés pour la maison, vos animaux et votre bien-être, choisis un à un.</p>
+    <div class="ctas">
+      <a class="btn btn-dark" href="#">Découvrir la sélection →</a>
+      <a class="btn btn-line" href="#">Nos nouveautés</a>
+    </div>
+  </div>
+  <div class="visuel">
+    <span class="badge">Nouveauté</span>
+    <!-- Fontaine à eau (illustration de maquette) -->
+    <svg viewBox="0 0 200 200" fill="none">
+      <ellipse cx="100" cy="176" rx="70" ry="10" fill="#3A2A1F" opacity=".12"/>
+      <path d="M38 112c0-8 6-14 14-14h96c8 0 14 6 14 14v44c0 12-10 20-22 20H60c-12 0-22-8-22-20z" fill="#FAF7F2"/>
+      <path d="M38 124h124" stroke="#D9C7AE" stroke-width="2"/>
+      <ellipse cx="100" cy="100" rx="58" ry="10" fill="#CDB083" opacity=".55"/>
+      <path d="M100 52c-14 0-22 14-22 30 0 10 8 18 22 18s22-8 22-18c0-16-8-30-22-30z" fill="#FAF7F2" stroke="#D9C7AE" stroke-width="2"/>
+      <path d="M100 30v22" stroke="#B08D57" stroke-width="5" stroke-linecap="round"/>
+      <path d="M100 30c10 4 14 14 12 26" stroke="#B08D57" stroke-width="3" stroke-linecap="round" opacity=".6"/>
+      <circle cx="100" cy="146" r="5" fill="#B08D57"/>
+    </svg>
+    <div class="pastille"><span class="rond"><img src="logo/icone-nuevoo.svg" alt="" style="width:44px;border-radius:50%"></span><div><small>Produit du moment</small><strong>Fontaine à eau silencieuse</strong></div></div>
+  </div>
+</div>
+
+<div class="wrap reassu">
+  <div><svg viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg><p><strong>Livraison suivie</strong><span>Numéro de suivi inclus</span></p></div>
+  <div><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><p><strong>Paiement sécurisé</strong><span>Carte bancaire, Apple Pay</span></p></div>
+  <div><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 3-6.2"/><path d="M4 4v4h4"/></svg><p><strong>14 jours</strong><span>Pour changer d'avis</span></p></div>
+  <div><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/></svg><p><strong>Service client</strong><span>Basé en France, réponse rapide</span></p></div>
+</div>
+
+<section>
+  <div class="wrap">
+    <div class="titre"><div><p class="eyebrow">Univers</p><h2>Explorer par envie</h2></div><a class="lien" href="#">Tout voir</a></div>
+    <div class="cats">
+      <a class="cat" href="#" style="background:#EFE6D8">
+        <svg viewBox="0 0 100 100" fill="none" stroke="#3A2A1F" stroke-width="2.4"><path d="M20 50 50 24l30 26v30H20z"/><path d="M42 80V60h16v20"/></svg>
+        <h3>Maison</h3><span>Rangement, déco, astuces</span></a>
+      <a class="cat" href="#" style="background:#D9C7AE">
+        <svg viewBox="0 0 100 100" fill="none" stroke="#3A2A1F" stroke-width="2.4"><ellipse cx="50" cy="62" rx="16" ry="13"/><circle cx="30" cy="40" r="7"/><circle cx="44" cy="30" r="7"/><circle cx="58" cy="30" r="7"/><circle cx="72" cy="40" r="7"/></svg>
+        <h3>Animaux</h3><span>Confort et balades</span></a>
+      <a class="cat" href="#" style="background:#3A2A1F;color:#FAF7F2">
+        <svg viewBox="0 0 100 100" fill="none" stroke="#CDB083" stroke-width="2.4"><path d="M50 82c-18-10-28-22-28-36a14 14 0 0 1 28-6 14 14 0 0 1 28 6c0 14-10 26-28 36z"/></svg>
+        <h3>Bien-être</h3><span>Prendre soin de soi</span></a>
+      <a class="cat" href="#" style="background:#E6D3AE">
+        <svg viewBox="0 0 100 100" fill="none" stroke="#3A2A1F" stroke-width="2.4"><path d="M24 44h52v12a20 20 0 0 1-20 20H44a20 20 0 0 1-20-20z"/><path d="M76 48h6a6 6 0 0 1 0 12h-7"/><path d="M40 34c0-6 6-6 6-12M54 34c0-6 6-6 6-12"/></svg>
+        <h3>Cuisine</h3><span>Gestes simplifiés</span></a>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="titre"><div><p class="eyebrow">Arrivages</p><h2>Les nouveautés</h2></div><a class="lien" href="#">Toutes les nouveautés</a></div>
+    <div class="prods">
+      <a class="prod" href="#"><div class="img"><span class="tag">Nouveau</span>
+        <svg viewBox="0 0 100 100" fill="none"><path d="M22 58c0-4 3-7 7-7h42c4 0 7 3 7 7v18c0 6-5 10-11 10H33c-6 0-11-4-11-10z" fill="#FAF7F2"/><ellipse cx="50" cy="51" rx="28" ry="5" fill="#CDB083" opacity=".6"/><path d="M50 26c-7 0-11 7-11 15 0 5 4 9 11 9s11-4 11-9c0-8-4-15-11-15z" fill="#FAF7F2" stroke="#D9C7AE"/><path d="M50 16v10" stroke="#B08D57" stroke-width="3" stroke-linecap="round"/></svg>
+        <span class="add">+</span></div>
+        <h3>Fontaine à eau silencieuse</h3><p>Pour chats et petits chiens</p><p class="prix">34,90 € <s>44,90 €</s></p></a>
+      <a class="prod" href="#"><div class="img">
+        <svg viewBox="0 0 100 100" fill="none"><rect x="36" y="18" width="28" height="66" rx="12" fill="#FAF7F2" stroke="#D9C7AE"/><rect x="40" y="12" width="20" height="8" rx="3" fill="#B08D57"/><path d="M36 54h28" stroke="#D9C7AE"/><path d="M42 30h16" stroke="#CDB083" stroke-width="3" stroke-linecap="round"/></svg>
+        <span class="add">+</span></div>
+        <h3>Gourde de balade 2-en-1</h3><p>Eau et croquettes</p><p class="prix">19,90 €</p></a>
+      <a class="prod" href="#"><div class="img"><span class="tag">Coup de cœur</span>
+        <svg viewBox="0 0 100 100" fill="none"><path d="M34 80h32" stroke="#3A2A1F" stroke-width="3" stroke-linecap="round"/><path d="M50 80V46" stroke="#3A2A1F" stroke-width="2.4"/><path d="M30 46h40l-8-24H38z" fill="#CDB083"/><circle cx="50" cy="52" r="6" fill="#FAF7F2" opacity=".9"/></svg>
+        <span class="add">+</span></div>
+        <h3>Lampe d'ambiance sans fil</h3><p>Lumière chaude, rechargeable</p><p class="prix">29,90 €</p></a>
+      <a class="prod" href="#"><div class="img">
+        <svg viewBox="0 0 100 100" fill="none"><rect x="20" y="36" width="60" height="40" rx="8" fill="#FAF7F2" stroke="#D9C7AE"/><path d="M20 50h60M20 62h60" stroke="#D9C7AE"/><path d="M38 36v-6a4 4 0 0 1 4-4h16a4 4 0 0 1 4 4v6" stroke="#B08D57" stroke-width="2.4"/></svg>
+        <span class="add">+</span></div>
+        <h3>Organiseur modulable</h3><p>Pour tiroirs et placards</p><p class="prix">24,90 €</p></a>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="vedette">
+      <div class="txt">
+        <p class="eyebrow" style="color:var(--dore-clair)">Le produit du moment</p>
+        <h2>Une eau fraîche, en continu.</h2>
+        <p>Une fontaine qui filtre et fait circuler l'eau pour donner envie à votre animal de boire plus souvent, sans bruit dans la maison.</p>
+        <ul><li>Filtration en plusieurs couches</li><li>Moteur silencieux</li><li>Facile à démonter et à laver</li></ul>
+        <a class="btn btn-gold" href="#">Voir le produit →</a>
+      </div>
+      <div class="pic">
+        <svg viewBox="0 0 200 200" fill="none"><ellipse cx="100" cy="176" rx="70" ry="10" fill="#000" opacity=".3"/><path d="M38 112c0-8 6-14 14-14h96c8 0 14 6 14 14v44c0 12-10 20-22 20H60c-12 0-22-8-22-20z" fill="#EFE6D8"/><ellipse cx="100" cy="100" rx="58" ry="10" fill="#CDB083" opacity=".7"/><path d="M100 52c-14 0-22 14-22 30 0 10 8 18 22 18s22-8 22-18c0-16-8-30-22-30z" fill="#FAF7F2"/><path d="M100 30v22" stroke="#CDB083" stroke-width="5" stroke-linecap="round"/><circle cx="100" cy="146" r="5" fill="#B08D57"/></svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:20px">
+  <div class="wrap">
+    <div class="titre" style="justify-content:center;text-align:center"><div><p class="eyebrow">Notre promesse</p><h2>Moins de produits, mieux choisis.</h2></div></div>
+    <div class="promesse">
+      <div><p class="num">01</p><h3>Sélectionnés un à un</h3><p>Chaque produit est choisi pour son utilité au quotidien avant d'arriver dans la boutique.</p></div>
+      <div><p class="num">02</p><h3>Un vrai service client</h3><p>Une question sur une commande ? Une personne vous répond, depuis la France.</p></div>
+      <div><p class="num">03</p><h3>14 jours pour changer d'avis</h3><p>Le produit ne vous convient pas ? Vous pouvez nous le retourner.</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="news">
+    <p class="eyebrow">La lettre nuevoo</p>
+    <h2>Les nouveautés en avant-première</h2>
+    <p>Un e-mail quand une nouvelle trouvaille arrive. Pas plus.</p>
+    <form onsubmit="return false"><input type="email" placeholder="Votre adresse e-mail" aria-label="Votre adresse e-mail"><button class="btn btn-dark">S'inscrire</button></form>
+  </div>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div><img src="logo/logo-nuevoo-ivoire.svg" alt="nuevoo"><p style="max-width:280px">Les bonnes trouvailles du quotidien, sélectionnées pour la maison, les animaux et le bien-être.</p></div>
+      <div><h4>Boutique</h4><a href="#">Nouveautés</a><a href="#">Maison</a><a href="#">Animaux</a><a href="#">Bien-être</a><a href="#">Cuisine</a></div>
+      <div><h4>Aide</h4><a href="#">Suivre ma commande</a><a href="#">Livraison</a><a href="#">Retours et remboursements</a><a href="#">Contact</a></div>
+      <div><h4>Informations</h4><a href="#">Mentions légales</a><a href="#">CGV</a><a href="#">Confidentialité</a><a href="#">Cookies</a></div>
+    </div>
+    <div class="bas"><span>© 2026 nuevoo</span><span>Paiement sécurisé · Livraison suivie</span></div>
+  </div>
+</footer>
+</body>
+</html>

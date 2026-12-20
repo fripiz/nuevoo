@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>nuevoo — Charte graphique</title>
+<link rel="icon" href="logo/icone-nuevoo.svg">
+<style>
+@font-face{font-family:"Cormorant";src:url(fonts/cormorant-garamond-latin-500-normal.woff2) format("woff2");font-weight:500}
+@font-face{font-family:"Cormorant";src:url(fonts/cormorant-garamond-latin-500-italic.woff2) format("woff2");font-weight:500;font-style:italic}
+@font-face{font-family:"Inter";src:url(fonts/inter-latin-400-normal.woff2) format("woff2");font-weight:400}
+@font-face{font-family:"Inter";src:url(fonts/inter-latin-600-normal.woff2) format("woff2");font-weight:600}
+*{box-sizing:border-box;margin:0}
+body{background:#FAF7F2;color:#3A2A1F;font-family:Inter,system-ui,sans-serif;font-size:15px;line-height:1.6;padding:60px 28px}
+.w{max-width:1040px;margin:0 auto}
+h1,h2{font-family:Cormorant,Georgia,serif;font-weight:500;line-height:1.1}
+h1{font-size:56px;margin:8px 0 10px} h2{font-size:34px;margin:70px 0 22px;padding-top:30px;border-top:1px solid rgba(58,42,31,.12)}
+.ey{font-size:11px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:#B08D57}
+.mute{color:#8A7563;max-width:620px}
+.logos{display:grid;grid-template-columns:2fr 2fr 1fr;gap:16px}
+.logos div{border-radius:22px;display:grid;place-items:center;padding:56px 30px;min-height:200px}
+.logos img{width:100%;max-width:300px}
+.pal{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.sw{border-radius:20px;overflow:hidden;border:1px solid rgba(58,42,31,.08);background:#fff}
+.sw i{display:block;height:120px}
+.sw p{padding:12px 16px;font-size:13px} .sw b{display:block;font-weight:600}
+.typo{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.typo div{background:#EFE6D8;border-radius:22px;padding:30px}
+.big{font-family:Cormorant,serif;font-size:64px;line-height:1}
+.regles{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.regles div{background:#fff;border-radius:18px;padding:22px 24px;border:1px solid rgba(58,42,31,.08)}
+.regles b{display:block;margin-bottom:4px}
+.ok{color:#5d7a3a}.non{color:#a3472f}
+@media(max-width:760px){.logos,.pal,.typo,.regles{grid-template-columns:1fr 1fr}.logos div:first-child{grid-column:1/-1}}
+</style>
+</head>
+<body><div class="w">
+<p class="ey">Identité visuelle</p>
+<h1>Charte graphique nuevoo</h1>
+<p class="mute">Une identité chaleureuse et sobre : des tons naturels (ivoire, lin, sable, café) relevés d'une touche dorée. Neutre pour accueillir tous types de produits, soignée pour inspirer confiance.</p>
+
+<h2>Le logo</h2>
+<p class="mute" style="margin-bottom:22px">Le mot « nuev » suivi de deux anneaux entrelacés : les « oo » évoquent la nouveauté qui revient sans cesse, et le lien avec le client. L'icône seule sert pour le favicon, les réseaux sociaux et l'appli.</p>
+<div class="logos">
+  <div style="background:#fff;border:1px solid rgba(58,42,31,.08)"><img src="logo/logo-nuevoo.svg" alt="Logo nuevoo"></div>
+  <div style="background:#2B1F17"><img src="logo/logo-nuevoo-ivoire.svg" alt="Logo nuevoo ivoire"></div>
+  <div style="background:#EFE6D8;gap:14px;grid-auto-flow:column"><img src="logo/icone-nuevoo.svg" alt="Icône" style="width:86px"><img src="logo/icone-nuevoo-sombre.svg" alt="Icône sombre" style="width:86px"></div>
+</div>
+
+<h2>Les couleurs</h2>
+<div class="pal">
+  <div class="sw"><i style="background:#FAF7F2"></i><p><b>Ivoire</b>#FAF7F2 · fond principal</p></div>
+  <div class="sw"><i style="background:#EFE6D8"></i><p><b>Lin</b>#EFE6D8 · blocs, cartes produit</p></div>
+  <div class="sw"><i style="background:#D9C7AE"></i><p><b>Sable</b>#D9C7AE · séparations, dégradés</p></div>
+  <div class="sw"><i style="background:#8A7563"></i><p><b>Taupe</b>#8A7563 · textes secondaires</p></div>
+  <div class="sw"><i style="background:#3A2A1F"></i><p><b>Café</b>#3A2A1F · textes, boutons</p></div>
+  <div class="sw"><i style="background:#2B1F17"></i><p><b>Expresso</b>#2B1F17 · fonds sombres, pied de page</p></div>
+  <div class="sw"><i style="background:#B08D57"></i><p><b>Doré</b>#B08D57 · accents, boutons d'achat</p></div>
+  <div class="sw"><i style="background:#CDB083"></i><p><b>Doré clair</b>#CDB083 · accents sur fond sombre</p></div>
+</div>
+
+<h2>Les typographies</h2>
+<div class="typo">
+  <div><p class="ey">Titres</p><p class="big">Cormorant <em style="color:#B08D57">Garamond</em></p><p class="mute" style="margin-top:12px">Élégante, éditoriale. Pour les titres et les accroches, jamais en petit.</p></div>
+  <div><p class="ey">Textes</p><p style="font-size:40px;font-weight:600;line-height:1.1">Inter</p><p class="mute" style="margin-top:12px">Lisible et moderne. Pour les textes, prix, boutons et menus.</p></div>
+</div>
+<p class="mute" style="margin-top:14px;font-size:13px">Deux polices gratuites (licence SIL Open Font), utilisables sur le site, les pubs et les emballages.</p>
+
+<h2>Les règles</h2>
+<div class="regles">
+  <div><b class="ok">✓ Beaucoup d'espace</b>Laisser respirer les produits : fonds ivoire ou lin, peu d'éléments par écran.</div>
+  <div><b class="ok">✓ Le doré avec parcimonie</b>Un accent par zone : un mot en italique, un bouton, une pastille.</div>
+  <div><b class="ok">✓ Photos produits sur fond lin ou sable</b>Même lumière douce partout pour une boutique cohérente, quel que soit le produit.</div>
+  <div><b class="ok">✓ Coins arrondis</b>Cartes 20 px, boutons en pilule. Les visuels phares peuvent prendre une forme d'arche.</div>
+  <div><b class="non">✗ Pas de couleurs vives</b>Pas de rouge promo ni de fluo : les réductions s'affichent en prix barré, en café.</div>
+  <div><b class="non">✗ Ne pas déformer le logo</b>Ni étirer, ni changer les couleurs des anneaux, ni le poser sur une photo chargée.</div>
+</div>
+</div></body>
+</html>
